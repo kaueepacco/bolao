@@ -1,0 +1,54 @@
+<div>
+<div *ngFor="let jogo of jogos" class="card-jogo">
+
+  <div class="jogo-topo">
+    <div class="data">
+      {{ jogo.data_jogo | date:'dd/MM/yyyy' }}
+    </div>
+  </div>
+
+  <div class="jogo-header">
+    <h3>{{ jogo.time_casa }}</h3>
+    <span class="versus">x</span>
+    <h3>{{ jogo.time_fora }}</h3>
+  </div>
+
+  <div class="placar-inputs">
+    <input type="number"
+           [(ngModel)]="jogo.meu_gols_casa"
+           [disabled]="jogo.ja_palpito && !jogo.editando">
+
+    <span class="separador">-</span>
+
+    <input type="number"
+           [(ngModel)]="jogo.meu_gols_fora"
+           [disabled]="jogo.ja_palpito && !jogo.editando">
+  </div>
+
+  <div class="acoes">
+
+    <button *ngIf="!jogo.ja_palpito"
+            class="btn btn-enviar"
+            (click)="enviarPalpite(jogo)">
+      Enviar Palpite
+    </button>
+
+    <button *ngIf="jogo.ja_palpito && !jogo.editando"
+            class="btn btn-editar"
+            (click)="jogo.editando = true">
+      Editar Palpite
+    </button>
+
+    <button *ngIf="jogo.editando"
+            class="btn btn-salvar"
+            (click)="enviarPalpite(jogo)">
+      Salvar Alteração
+    </button>
+
+  </div>
+
+  <div *ngIf="jogo.ja_palpito && !jogo.editando" class="badge">
+    ✓ Palpite enviado
+  </div>
+
+</div>

@@ -1,0 +1,31 @@
+<div class="login-wrapper">
+
+  <div class="login-card">
+
+    <h2>Criar Conta</h2>
+
+    <input type="text"
+           [(ngModel)]="nome"
+           placeholder="Nome">
+
+    <input type="email"
+           [(ngModel)]="email"
+           placeholder="Email">
+
+    <input type="password"
+           [(ngModel)]="senha"
+           placeholder="Senha">
+
+    <button class="btn-primary"
+            (click)="registrar()">
+      Criar Conta
+    </button>
+
+    <p class="switch-auth">
+      Já tem conta?
+      <a routerLink="/login">Fazer login</a>
+    </p>
+
+  </div>
+
+</div>

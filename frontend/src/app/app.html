@@ -1,0 +1,27 @@
+<nav class="navbar">
+
+  <div class="nav-links">
+
+    <a routerLink="/jogos" *ngIf="isLoggedIn()">Jogos</a>
+
+    <a routerLink="/ranking" *ngIf="isLoggedIn()">Ranking</a>
+
+    <a routerLink="/admin" *ngIf="isAdmin()">Admin</a>
+
+    <!-- VISÍVEL SE NÃO LOGADO -->
+    <a routerLink="/login" *ngIf="!isLoggedIn()">Login</a>
+
+    <a routerLink="/register" *ngIf="!isLoggedIn()">Register</a>
+
+    <!-- VISÍVEL SE LOGADO -->
+    <button class="btn-logout"
+            *ngIf="isLoggedIn()"
+            (click)="logout()">
+      Sair
+    </button>
+
+  </div>
+
+</nav>
+
+<router-outlet></router-outlet>

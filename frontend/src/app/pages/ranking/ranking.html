@@ -1,0 +1,33 @@
+<div class="page-container">
+
+  <h2 class="page-title">🏆 Ranking</h2>
+
+  <div class="ranking-card" *ngIf="ranking.length > 0; else vazio">
+
+    <div class="ranking-item"
+         *ngFor="let user of ranking; let i = index"
+         [ngClass]="'pos-' + i">
+
+      <span class="posicao">
+        {{ i + 1 }}º
+      </span>
+
+      <span class="nome">
+        {{ user.nome }}
+      </span>
+
+      <span class="pontos">
+        {{ user.total_pontos }} pts
+      </span>
+
+    </div>
+
+  </div>
+
+  <ng-template #vazio>
+    <div class="empty-state">
+      Nenhum dado encontrado.
+    </div>
+  </ng-template>
+
+</div>
